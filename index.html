@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Sundara Salon & Spa — Beauty & Wellness (India)</title>
+  <meta name="description" content="Sundara Salon & Spa — Indian beauty salon with services, online booking, and before-and-after gallery. Book appointments online (demo)." />
+  <style>
+    :root{
+      --bg:#fff8f6; --card:#fff; --accent:#b91c1c; --accent2:#f59e0b; --muted:#6b6b6b; --radius:14px; --max:1100px; font-family:Inter, 'Noto Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Arial;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:#0b1220}
+    a{color:var(--accent)}
+    .wrap{max-width:var(--max);margin:24px auto;padding:18px}
+    header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#ef4444);display:grid;place-items:center;color:white;font-weight:800}
+    h1{margin:0;font-size:20px}
+    nav{display:flex;gap:8px}
+    .btn{padding:8px 12px;border-radius:10px;border:0;background:var(--accent);color:white;cursor:pointer}
+    .secondary{background:transparent;border:1px solid rgba(185,28,28,0.08);color:var(--accent)}
+
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:18px;align-items:center;margin-top:18px}
+    .hero .intro{padding:18px;border-radius:var(--radius);background:linear-gradient(180deg,#fff,#fff8f6);box-shadow:0 8px 20px rgba(11,17,24,0.04)}
+    .muted{color:var(--muted)}
+
+    .grid{display:grid;grid-template-columns:1fr 360px;gap:18px;margin-top:18px}
+    .card{background:var(--card);padding:16px;border-radius:var(--radius);box-shadow:0 8px 24px rgba(2,6,23,0.04)}
+
+    /* Services list */
+    .services{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+    .service{padding:12px;border-radius:10px;border:1px solid #f3eae9;background:linear-gradient(180deg,#fff,#fffcfb)}
+    .price{font-weight:800;color:var(--accent2)}
+
+    /* Booking form */
+    form input, form select, form textarea{width:100%;padding:10px;border-radius:8px;border:1px solid #eee;margin-top:8px}
+
+    /* Gallery / before-after */
+    .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px}
+    .media{height:140px;border-radius:8px;background:#f7f5f3;display:grid;place-items:center;cursor:pointer;overflow:hidden}
+    .ba{position:relative}
+    .ba img{width:100%;height:100%;object-fit:cover;display:block}
+    .ba .after{position:absolute;inset:0;width:50%;overflow:hidden}
+    .ba .slider{position:absolute;left:50%;top:0;bottom:0;width:3px;background:rgba(255,255,255,0.8);transform:translateX(-1.5px)}
+
+    /* Testimonials */
+    .testimonials{display:flex;flex-direction:column;gap:10px}
+    .test{padding:12px;border-radius:10px;background:#fffefc;border:1px solid #f3eae9}
+
+    footer{margin-top:26px;text-align:center;color:var(--muted);font-size:13px}
+
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr}
+      .grid{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">S</div>
+        <div>
+          <h1>Sundara Salon & Spa</h1>
+          <div class="muted" style="font-size:13px">Beauty • Bridal • Wellness — India</div>
+        </div>
+      </div>
+      <nav>
+        <button class="btn" onclick="scrollTo('services')">Services</button>
+        <button class="secondary" onclick="scrollTo('gallery')">Gallery</button>
+        <button class="secondary" onclick="scrollTo('testimonials')">Testimonials</button>
+        <button class="btn" onclick="scrollTo('booking')">Book Now</button>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="intro">
+        <h2>Traditional care, modern touch — salon services across the city</h2>
+        <p class="muted">From bridal makeup to relaxing facials, our trained stylists and therapists provide personalised packages. Open Mon–Sun: 10 AM–8 PM.</p>
+        <div style="margin-top:12px;display:flex;gap:8px">
+          <button class="btn" onclick="scrollTo('booking')">Book Appointment</button>
+          <button class="secondary" onclick="openContact()">Contact Us</button>
+        </div>
+      </div>
+
+      <aside>
+        <div class="card">
+          <h3 style="margin-top:0">Quick Info</h3>
+          <div class="muted">Call: <a href="tel:+918012345678">+91 80123 45678</a><br/>Email: info@sundara.in (demo)</div>
+          <div style="margin-top:10px"><strong>Address</strong><div class="muted">No. 12, MG Road, Ghaziabad</div></div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h3 style="margin-top:0">Gift Vouchers</h3>
+          <p class="muted">Purchase gift vouchers for salon services (demo).</p>
+          <div style="margin-top:8px"><button class="btn" onclick="flash('Gift voucher flow (demo)')">Buy Voucher</button></div>
+        </div>
+      </aside>
+    </section>
+
+    <div class="grid">
+      <main>
+        <div id="services" class="card">
+          <h2 style="margin-top:0">Our Services</h2>
+          <div class="services" id="servicesList"></div>
+        </div>
+
+        <div id="gallery" class="card" style="margin-top:16px">
+          <h2 style="margin-top:0">Before & After Gallery</h2>
+          <p class="muted">Drag the slider on any photo to compare before/after (demo images).</p>
+          <div class="gallery" id="galleryGrid"></div>
+        </div>
+
+        <div id="booking" class="card" style="margin-top:16px">
+          <h2 style="margin-top:0">Book an Appointment</h2>
+          <form id="bookingForm" onsubmit="submitBooking(event)">
+            <label class="muted">Full name</label>
+            <input name="name" required />
+            <label class="muted" style="margin-top:8px">Phone</label>
+            <input name="phone" required />
+            <label class="muted" style="margin-top:8px">Service</label>
+            <select name="service" id="serviceSelect"></select>
+            <label class="muted" style="margin-top:8px">Preferred date</label>
+            <input name="date" type="date" required />
+            <label class="muted" style="margin-top:8px">Preferred time</label>
+            <input name="time" type="time" required />
+            <label class="muted" style="margin-top:8px">Notes (optional)</label>
+            <textarea name="notes" rows="3"></textarea>
+            <div style="margin-top:10px;display:flex;gap:8px">
+              <button class="btn" type="submit">Confirm Booking</button>
+              <button class="secondary" type="reset">Reset</button>
+            </div>
+            <div id="bookMsg" class="muted" style="margin-top:8px"></div>
+          </form>
+        </div>
+
+        <div id="testimonials" class="card" style="margin-top:16px">
+          <h2 style="margin-top:0">Client Testimonials</h2>
+          <div class="testimonials" id="testiList"></div>
+        </div>
+      </main>
+
+      <aside>
+        <div class="card">
+          <h3 style="margin-top:0">Membership Plans</h3>
+          <div style="margin-top:8px">
+            <div style="padding:10px;border-radius:8px;border:1px solid #f3eae9;background:#fff"><strong>Monthly Groom</strong><div class="muted">₹2,499 / month — 4 services + discounts</div></div>
+            <div style="margin-top:8px;padding:10px;border-radius:8px;border:1px solid #f3eae9;background:#fff"><strong>Bridal Package</strong><div class="muted">From ₹18,000 — trial & on‑site support</div></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-top:12px">
+          <h3 style="margin-top:0">Promotions</h3>
+          <div class="muted">This month: 15% off on facials for first‑time customers (demo).</div>
+        </div>
+      </aside>
+    </div>
+
+    <footer>
+      <div>© <span id="year"></span> Sundara Salon & Spa — Beauty & Wellness (demo)</div>
+    </footer>
+  </div>
+
+  <script>
+    // Data
+    const SERVICES = [
+      {id:'s1',title:'Classic Haircut',price:499,duration:'45 min',desc:'Precision haircut and styling.'},
+      {id:'s2',title:'Signature Facial',price:999,duration:'60 min',desc:'Deep cleanse, steam and nourishing mask.'},
+      {id:'s3',title:'Bridal Makeup (Trial)',price:4500,duration:'180 min',desc:'Full bridal look with trial and touch-ups.'},
+      {id:'s4',title:'Keratin Smoothening',price:3999,duration:'120 min',desc:'Frizz control and long-lasting smooth hair.'},
+      {id:'s5',title:'Hand & Foot Spa',price:699,duration:'40 min',desc:'Exfoliation, massage and polish.'}
+    ];
+
+    const GALLERY = [
+      {id:'g1',before:'',after:'',label:'Bridal look — before/after'},
+      {id:'g2',before:'',after:'',label:'Facial result — before/after'},
+      {id:'g3',before:'',after:'',label:'Keratin smooth — before/after'},
+      {id:'g4',before:'',after:'',label:'Makeover — before/after'}
+    ];
+
+    const TESTIMONIALS = [
+      {text:'Amazing bridal team — felt so comfortable on my big day.',name:'Neha, Jaipur'},
+      {text:'Relaxing facial, immediate glow. Highly recommended!',name:'Ramesh, Bengaluru'},
+      {text:'Professional and punctual. My hair has never looked healthier.',name:'Priya, Mumbai'}
+    ];
+
+    // Local demo bookings stored in localStorage
+    const BOOK_KEY = 'sundara_bookings_v1';
+    function loadBookings(){ try{ return JSON.parse(localStorage.getItem(BOOK_KEY)) || []; }catch(e){return []; } }
+    function saveBookings(b){ localStorage.setItem(BOOK_KEY, JSON.stringify(b)); }
+
+    // Render services
+    function renderServices(){ const el = document.getElementById('servicesList'); el.innerHTML=''; SERVICES.forEach(s=>{ const d = document.createElement('div'); d.className='service'; d.innerHTML = `<div style="font-weight:800">${s.title}</div><div class="muted">${s.duration} • ${s.desc}</div><div style="margin-top:8px" class="price">₹${s.price}</div><div style="margin-top:8px;display:flex;gap:8px"><button class="btn" onclick="prefillService('${s.id}')">Book</button><button class="secondary" onclick="viewService('${s.id}')">Details</button></div>`; el.appendChild(d); });
+      // populate select
+      const sel = document.getElementById('serviceSelect'); sel.innerHTML=''; SERVICES.forEach(s=>{ const o = document.createElement('option'); o.value = s.id; o.textContent = `${s.title} — ₹${s.price}`; sel.appendChild(o); }); }
+
+    // Render gallery with simple before/after slider (CSS-based demo)
+    function renderGallery(){ const el = document.getElementById('galleryGrid'); el.innerHTML=''; GALLERY.forEach(g=>{ const d = document.createElement('div'); d.className='media ba'; d.innerHTML = `<div style="position:relative;height:100%;width:100%"><img src="" alt="before" class="before"/><div class="after"><img src="" alt="after"/></div><div class="slider"></div></div><div style="position:absolute;left:8px;bottom:8px;background:rgba(0,0,0,0.45);color:white;padding:6px 8px;border-radius:6px;font-size:13px">${g.label}</div>`; // images are placeholders; add src when available
+      // add drag behavior
+      d.addEventListener('mousemove', e=>{ const rect = d.getBoundingClientRect(); const pct = (e.clientX - rect.left) / rect.width; const after = d.querySelector('.after'); const slider = d.querySelector('.slider'); after.style.width = Math.max(0, Math.min(1, pct)) * 100 + '%'; slider.style.left = Math.max(0, Math.min(1, pct)) * 100 + '%'; });
+      d.addEventListener('mouseleave', ()=>{ const after = d.querySelector('.after'); const slider = d.querySelector('.slider'); after.style.width = '50%'; slider.style.left = '50%'; });
+      el.appendChild(d); }); }
+
+    // Render testimonials
+    function renderTestimonials(){ const el = document.getElementById('testiList'); el.innerHTML=''; TESTIMONIALS.forEach(t=>{ const d = document.createElement('div'); d.className='test'; d.innerHTML = `<div style="font-style:italic">"${t.text}"</div><div style="margin-top:8px;font-weight:700">— ${t.name}</div>`; el.appendChild(d); }); }
+
+    // Booking handler
+    function submitBooking(e){ e.preventDefault(); const f = e.target; const name = f.name.value.trim(); const phone = f.phone.value.trim(); const serviceId = f.service.value; const date = f.date.value; const time = f.time.value; const notes = f.notes.value.trim(); if(!name||!phone||!serviceId||!date||!time){ document.getElementById('bookMsg').textContent = 'Please complete required fields.'; return; }
+      const service = SERVICES.find(s=>s.id===serviceId); const bookings = loadBookings(); bookings.push({id:'b'+Date.now(),name,phone,service:service.title,date,time,notes,created:new Date().toISOString()}); saveBookings(bookings); document.getElementById('bookMsg').textContent = `Thanks ${name}! Your ${service.title} is tentatively booked for ${date} at ${time} (demo).`; f.reset(); }
+
+    function prefillService(id){ document.getElementById('serviceSelect').value = id; scrollTo('booking'); }
+    function viewService(id){ const s = SERVICES.find(x=>x.id===id); alert(`${s.title}\n\nDuration: ${s.duration}\nPrice: ₹${s.price}\n\n${s.desc}`); }
+
+    function openContact(){ const msg = prompt('Send a short message to Sundara (demo)'); if(msg) alert('Thanks — message sent (demo).'); }
+
+    function flash(text){ const el = document.createElement('div'); el.textContent = text; el.style.position='fixed'; el.style.right='16px'; el.style.bottom='16px'; el.style.background='black'; el.style.color='white'; el.style.padding='8px 12px'; el.style.borderRadius='8px'; document.body.appendChild(el); setTimeout(()=>el.remove(),1500); }
+
+    // Init
+    renderServices(); renderGallery(); renderTestimonials(); document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Utility
+    function scrollTo(id){ document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'}); }
+  </script>
+</body>
+</html>
